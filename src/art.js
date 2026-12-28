@@ -33,7 +33,8 @@ function variant(s, k) { // отражение и белая вспышка
   if (k.includes('h')) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(255,255,255,.75)'; g.fillRect(0, 0, s.W, s.H); }
   return s[k] = c;
 }
-const sn = v => Math.round(v / PX) * PX;
+let SG = PX; // шаг привязки: всё, что движется, рисуется мельче, чтобы не дрожало
+const sn = v => Math.round(v / SG) * SG;
 function put(g, s, x, y, flip, hurt) {
   const im = flip ? variant(s, hurt ? 'fh' : 'f') : hurt ? variant(s, 'h') : s.c;
   g.drawImage(im, sn(x) - (flip ? s.W - s.AX : s.AX) * PX, sn(y) - s.AY * PX, s.W * PX, s.H * PX);
